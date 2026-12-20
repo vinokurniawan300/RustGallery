@@ -30,10 +30,12 @@ jobs:
             -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Build APK
-        env:
-          ANDROID_HOME: ${{ env.ANDROID_HOME }}
-          ANDROID_NDK_ROOT: ${{ env.ANDROID_NDK_LATEST_HOME }}
-        run: cargo apk build --release --lib
+        run: |
+          export ANDROID_NDK_ROOT="$ANDROID_NDK_LATEST_HOME"
+          export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          echo "NDK: $ANDROID_NDK_ROOT"
+          ls "$ANDROID_NDK_ROOT/source.properties"
+          cargo apk build --release --lib
 
       - uses: actions/upload-artifact@v4
         with:
