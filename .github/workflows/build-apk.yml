@@ -23,8 +23,7 @@ jobs:
 
       - name: Buat debug keystore (untuk penandatanganan)
         run: |
-          mkdir -p "$HOME/.android"
-          keytool -genkey -v -keystore "$HOME/.android/debug.keystore" \
+          keytool -genkey -v -keystore debug.keystore \
             -storepass android -alias androiddebugkey -keypass android \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
@@ -35,6 +34,7 @@ jobs:
           export ANDROID_NDK_HOME="$ANDROID_NDK_LATEST_HOME"
           echo "NDK: $ANDROID_NDK_ROOT"
           ls "$ANDROID_NDK_ROOT/source.properties"
+          ls -l debug.keystore
           cargo apk build --release --lib
 
       - uses: actions/upload-artifact@v4
